@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Predict House Price</title>
+    <style>
+        * {
+            background-color: black;
+            color: white;
+        }
+        .form-box {
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            margin: 10px;
+            padding: 8px;
+        }
+        .btn {
+            color: black;
+            background-color: green;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h1>Enter House Details</h1>
+
+        <form action="/result/" method="get">
+            <input type="text" name="n1" placeholder="Longitude" required><br>
+            <input type="text" name="n2" placeholder="Latitude" required><br>
+            <input type="text" name="n3" placeholder="Housing Median Age" required><br>
+            <input type="text" name="n4" placeholder="Total Rooms" required><br>
+            <input type="text" name="n5" placeholder="Total Bedrooms" required><br>
+
+            <button type="submit" class="btn">Predict</button>
+        </form>
+
+                {% if result2 %}
+            <h2>{{ result2 }}</h2>
+        {% endif %}
+
+        {% if metrics %}
+            <div class="metrics">
+                <h3>Model Evaluation</h3>
+                <p>R-squared: {{ metrics.r_squared }}</p>
+                <p>Mean Absolute Error: {{ metrics.mean_absolute_error }}</p>
+                <p>Mean Squared Error: {{ metrics.mean_squared_error }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    </div>
+</body>
+</html>
